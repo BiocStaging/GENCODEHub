@@ -1,0 +1,147 @@
+---
+title: "GENCODE v50 annotation through AnnotationHub"
+author: "Paul Ruiz Pinto"
+date: "`r BiocStyle::doc_date()`"
+output:
+  BiocStyle::html_document:
+    toc: true
+    toc_float: true
+vignette: >
+  %\VignetteIndexEntry{GENCODE v50 annotation through AnnotationHub}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include=FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE,
+    comment = "#>"
+)
+```
+
+# Overview
+
+`GENCODEHub` provides annotation resources derived from GENCODE release 50
+for the human GRCh38.p14 assembly and Ensembl release 116. The collection
+contains a `GRanges` with every imported GTF row, separate `GRanges` objects
+for each GTF feature type, and a `TxDb` database.
+
+The data files are hosted in
+[Zenodo record 21784647](https://doi.org/10.5281/zenodo.21784647) and downloaded
+only when a resource is selected through `AnnotationHub`.
+
+# Available resources
+
+| Resource | Contents | Returned class |
+|---|---|---|
+| `annotation` | every imported GTF row | `GRanges` |
+| `gene` | gene features and attributes | `GRanges` |
+| `transcript` | transcript features and attributes | `GRanges` |
+| `exon` | exon features and attributes | `GRanges` |
+| `CDS` | coding-sequence features and phase | `GRanges` |
+| `UTR` | untranslated-region features | `GRanges` |
+| `start_codon` | start-codon features | `GRanges` |
+| `stop_codon` | stop-codon features | `GRanges` |
+| `Selenocysteine` | selenocysteine features | `GRanges` |
+| `TxDb` | gene, transcript, exon and CDS relationships | `TxDb` |
+
+The feature-specific `GRanges` resources retain the original `type` and all
+metadata columns imported from the GTF. The `TxDb` supports structural queries
+but does not retain every GTF attribute.
+
+# Discover the resources
+
+Create one AnnotationHub connection and reuse it throughout the session.
+
+```{r}
+if (interactive()) {
+    library(AnnotationHub)
+    library(GENCODEHub)
+
+    hub <- AnnotationHub()
+    resources <- gencodeV50Resources(hub)
+    resources
+}
+```
+
+`gencodeResources()` lists every release distributed by the package, while
+`gencodeV50Resources()` restricts the result to release 50.
+
+# Retrieve selected resources
+
+Download only the feature types required by an analysis.
+
+```{r}
+if (interactive()) {
+    genes <- gencodeV50("gene", hub)
+    transcripts <- gencodeV50("transcript", hub)
+    exons <- gencodeV50("exon", hub)
+}
+```
+
+Use the structural database for relationships among genes, transcripts, exons
+and coding sequences.
+
+```{r}
+if (interactive()) {
+    txdb <- gencodeV50("TxDb", hub)
+    GenomicFeatures::transcripts(txdb)
+}
+```
+
+# Identifiers and coordinates
+
+Identifiers are retained as supplied by GENCODE, including their version
+suffixes.
+
+```{r}
+if (interactive()) {
+    head(genes$gene_id)
+    colnames(S4Vectors::mcols(genes))
+    S4Vectors::metadata(genes)
+}
+```
+
+The ranges use one-based, closed coordinates and GENCODE chromosome names
+(`chr1` through `chr22`, `chrX`, `chrY`, and `chrM`). The genome identifier is
+`GRCh38`; the assembly provenance `GRCh38.p14` is recorded in the objects and
+AnnotationHub metadata.
+
+# Derive transcription start sites
+
+Gene and transcript resources contain the original source ranges. A
+strand-aware, one-base transcription start site can be derived without fixing
+a promoter width in the distributed annotation.
+
+```{r}
+if (interactive()) {
+    gene_tss <- GenomicRanges::resize(
+        genes,
+        width = 1L,
+        fix = "start"
+    )
+    gene_tss
+}
+```
+
+# Provenance and citation
+
+The resources are generated from the official GENCODE release 50 GTF:
+
+```text
+https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/
+release_50/gencode.v50.annotation.gtf.gz
+```
+
+The source checksum, transformation procedure and resource checksums are
+recorded in the Zenodo deposit and `inst/scripts/make-data.R`. Cite the
+applicable publication listed on the
+[GENCODE project website](https://www.gencodegenes.org/pages/publications.html),
+[Zenodo record 21784647](https://doi.org/10.5281/zenodo.21784647), and
+`GENCODEHub` when using these resources.
+
+# Session information
+
+```{r}
+sessionInfo()
+```

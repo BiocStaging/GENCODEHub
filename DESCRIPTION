@@ -1,0 +1,50 @@
+Package: GENCODEHub
+Title: GENCODE Gene Annotation Resources Through AnnotationHub
+Version: 0.99.0
+Authors@R: person(
+    given = "Paul",
+    family = "Ruiz Pinto",
+    role = c("aut", "cre"),
+    email = "ruizpint@qut.edu.au",
+    comment = c(ORCID = "0009-0007-6714-3566")
+  )
+Description: Provides access through AnnotationHub to genomic annotation
+    resources derived from GENCODE releases. The release 50 collection
+    represents every feature type in the human GRCh38.p14 GTF. Feature-specific
+    GRanges objects retain the imported identifiers and attributes, while a
+    TxDb resource supports gene, transcript, exon, and coding-sequence queries.
+URL: https://github.com/paulYRP/GENCODEHub
+BugReports: https://github.com/paulYRP/GENCODEHub/issues
+License: Artistic-2.0
+Encoding: UTF-8
+Depends:
+    R (>= 4.6.0)
+Imports:
+    AnnotationDbi,
+    AnnotationHub,
+    GenomicFeatures,
+    GenomicRanges,
+    methods
+Suggests:
+    AnnotationHubData,
+    BiocStyle,
+    digest,
+    GenomeInfoDb,
+    knitr,
+    rmarkdown,
+    rtracklayer,
+    S4Vectors,
+    testthat (>= 3.0.0),
+    txdbmaker
+VignetteBuilder: knitr
+biocViews:
+    AnnotationData,
+    AnnotationHub,
+    GenomicSequence,
+    Homo_sapiens,
+    PackageType,
+    SequenceAnnotation,
+    TxDb
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
