@@ -8,8 +8,10 @@ gencodeResources(hub = AnnotationHub::AnnotationHub())
 }
 \arguments{
 \item{hub}{An \code{AnnotationHub} object. By default, a new hub connection is
-created with \code{\link[AnnotationHub:AnnotationHub-class]{AnnotationHub::AnnotationHub()}}. Supplying an existing hub
-object avoids opening more than one connection in a session.}
+created with
+\code{\link[AnnotationHub:AnnotationHub]{AnnotationHub::AnnotationHub()}}.
+Supplying an existing hub object avoids opening more than one connection in a
+session.}
 }
 \value{
 An \code{AnnotationHub} object restricted to \code{GENCODEHub} resources.
@@ -19,12 +21,12 @@ Discover GENCODE resources
 }
 \details{
 Resource data are hosted remotely and cached by \code{AnnotationHub} after the
-first download.
+first download. This function searches AnnotationHub metadata by the
+\code{GENCODEHub} package name and can therefore include resources added in
+later package releases.
 }
 \examples{
-if (interactive()) {
-    hub <- AnnotationHub::AnnotationHub()
-    gencodeResources(hub)
-}
+hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+gencodeResources(hub)
 
 }

@@ -5,25 +5,38 @@
 #' through [AnnotationHub::AnnotationHub()]. GENCODE identifiers and imported
 #' attributes are retained as supplied in the source annotation. The resources
 #' are derived from GENCODE release 50 for the human GRCh38.p14 assembly and
-#' are hosted in the Zenodo record <https://doi.org/10.5281/zenodo.21784647>.
+#' are hosted in the Zenodo record \doi{10.5281/zenodo.21784647}.
+#' The ten release 50 records have stable AnnotationHub identifiers
+#' `AH122277` through `AH122286`.
 #'
 #' @keywords internal
 #' @import AnnotationDbi AnnotationHub GenomicFeatures GenomicRanges methods
 #' @name GENCODEHub-package
 "_PACKAGE"
 
-.gencode_v50_titles <- c(
-    annotation = "GENCODE v50 annotation: all GTF features (GRCh38.p14)",
-    gene = "GENCODE v50 annotation: gene (GRCh38.p14)",
-    transcript = "GENCODE v50 annotation: transcript (GRCh38.p14)",
-    exon = "GENCODE v50 annotation: exon (GRCh38.p14)",
-    CDS = "GENCODE v50 annotation: CDS (GRCh38.p14)",
-    UTR = "GENCODE v50 annotation: UTR (GRCh38.p14)",
-    start_codon = "GENCODE v50 annotation: start_codon (GRCh38.p14)",
-    stop_codon = "GENCODE v50 annotation: stop_codon (GRCh38.p14)",
-    Selenocysteine =
+.gencode_v50_registry <- data.frame(
+    resource = c(
+        "annotation", "gene", "transcript", "exon", "CDS", "UTR",
+        "start_codon", "stop_codon", "Selenocysteine", "TxDb"
+    ),
+    ah_id = c(
+        "AH122277", "AH122278", "AH122279", "AH122280", "AH122281",
+        "AH122282", "AH122283", "AH122284", "AH122285", "AH122286"
+    ),
+    title = c(
+        "GENCODE v50 annotation: all GTF features (GRCh38.p14)",
+        "GENCODE v50 annotation: gene (GRCh38.p14)",
+        "GENCODE v50 annotation: transcript (GRCh38.p14)",
+        "GENCODE v50 annotation: exon (GRCh38.p14)",
+        "GENCODE v50 annotation: CDS (GRCh38.p14)",
+        "GENCODE v50 annotation: UTR (GRCh38.p14)",
+        "GENCODE v50 annotation: start_codon (GRCh38.p14)",
+        "GENCODE v50 annotation: stop_codon (GRCh38.p14)",
         "GENCODE v50 annotation: Selenocysteine (GRCh38.p14)",
-    TxDb = "GENCODE v50 annotation: TxDb (GRCh38.p14)"
+        "GENCODE v50 annotation: TxDb (GRCh38.p14)"
+    ),
+    expected_class = c(rep("GRanges", 9L), "TxDb"),
+    stringsAsFactors = FALSE
 )
 
 .validate_hub <- function(hub) {
@@ -33,17 +46,19 @@
     invisible(hub)
 }
 
-.load_gencode_v50 <- function(resource, resources) {
-    expected_title <- unname(.gencode_v50_titles[[resource]])
-    hit <- names(resources)[resources$title == expected_title]
-    if (length(hit) != 1L) {
+.gencode_v50_missing <- function(hub, ids) {
+    missing_ids <- setdiff(ids, names(hub))
+    if (length(missing_ids)) {
+        snapshot <- as.character(AnnotationHub::snapshotDate(hub))
         stop(
-            "Expected exactly one GENCODE v50 resource titled '",
-            expected_title, "', but found ", length(hit), ".",
+            "GENCODE v50 resource(s) unavailable in AnnotationHub snapshot ",
+            snapshot, ": ", paste(missing_ids, collapse = ", "), ". ",
+            "Refresh the AnnotationHub metadata and use Bioconductor 3.24 ",
+            "or later.",
             call. = FALSE
         )
     }
-    resources[[hit]]
+    invisible(ids)
 }
 
 #' Discover GENCODE resources
@@ -56,13 +71,13 @@
 #'
 #' @details
 #' Resource data are hosted remotely and cached by `AnnotationHub` after the
-#' first download.
+#' first download. This function searches AnnotationHub metadata by the
+#' `GENCODEHub` package name and can therefore include resources added in later
+#' package releases.
 #'
 #' @examples
-#' if (interactive()) {
-#'     hub <- AnnotationHub::AnnotationHub()
-#'     gencodeResources(hub)
-#' }
+#' hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+#' gencodeResources(hub)
 #'
 #' @export
 gencodeResources <- function(hub = AnnotationHub::AnnotationHub()) {
@@ -75,18 +90,22 @@ gencodeResources <- function(hub = AnnotationHub::AnnotationHub()) {
 #' @inheritParams gencodeResources
 #'
 #' @return An `AnnotationHub` object restricted to the ten GENCODE release 50
-#'   resources.
+#'   resources, ordered from `AH122277` through `AH122286`.
+#'
+#' @details
+#' The release 50 resources are selected by their stable AnnotationHub
+#' identifiers rather than by mutable titles.
 #'
 #' @examples
-#' if (interactive()) {
-#'     hub <- AnnotationHub::AnnotationHub()
-#'     gencodeV50Resources(hub)
-#' }
+#' hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+#' gencodeV50Resources(hub)
 #'
 #' @export
 gencodeV50Resources <- function(hub = AnnotationHub::AnnotationHub()) {
-    resources <- gencodeResources(hub)
-    resources[resources$title %in% unname(.gencode_v50_titles)]
+    .validate_hub(hub)
+    ids <- .gencode_v50_registry$ah_id
+    .gencode_v50_missing(hub, ids)
+    hub[ids]
 }
 
 #' Retrieve a GENCODE v50 annotation resource
@@ -105,29 +124,35 @@ gencodeV50Resources <- function(hub = AnnotationHub::AnnotationHub()) {
 #' applicable `GRanges` resource with
 #' `GenomicRanges::resize(x, width = 1L, fix = "start")`.
 #'
+#' Retrieval uses the stable AnnotationHub identifier recorded for the selected
+#' resource. AnnotationHub downloads the file only on first use and then reuses
+#' its local cache.
+#'
 #' @examples
-#' if (interactive()) {
-#'     hub <- AnnotationHub::AnnotationHub()
-#'     genes <- gencodeV50("gene", hub)
-#'     transcripts <- gencodeV50("transcript", hub)
-#'     txdb <- gencodeV50("TxDb", hub)
-#' }
+#' hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+#' selenocysteine <- gencodeV50("Selenocysteine", hub)
+#' selenocysteine
 #'
 #' @export
 gencodeV50 <- function(
     resource = "annotation",
     hub = AnnotationHub::AnnotationHub()
 ) {
-    resource <- match.arg(resource, names(.gencode_v50_titles))
+    resource <- match.arg(resource, .gencode_v50_registry$resource)
     .validate_hub(hub)
-    resources <- gencodeV50Resources(hub)
-    result <- .load_gencode_v50(resource, resources)
+    registry_row <- .gencode_v50_registry[
+        match(resource, .gencode_v50_registry$resource),
+        ,
+        drop = FALSE
+    ]
+    .gencode_v50_missing(hub, registry_row$ah_id)
+    result <- hub[[registry_row$ah_id]]
 
-    expected_class <- if (identical(resource, "TxDb")) "TxDb" else "GRanges"
+    expected_class <- registry_row$expected_class
     if (!methods::is(result, expected_class)) {
         stop(
-            "The ", resource, " resource did not return a ",
-            expected_class, " object.",
+            "AnnotationHub resource ", registry_row$ah_id, " ('", resource,
+            "') did not return a ", expected_class, " object.",
             call. = FALSE
         )
     }

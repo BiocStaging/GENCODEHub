@@ -8,20 +8,24 @@ gencodeV50Resources(hub = AnnotationHub::AnnotationHub())
 }
 \arguments{
 \item{hub}{An \code{AnnotationHub} object. By default, a new hub connection is
-created with \code{\link[AnnotationHub:AnnotationHub-class]{AnnotationHub::AnnotationHub()}}. Supplying an existing hub
-object avoids opening more than one connection in a session.}
+created with
+\code{\link[AnnotationHub:AnnotationHub]{AnnotationHub::AnnotationHub()}}.
+Supplying an existing hub object avoids opening more than one connection in a
+session.}
 }
 \value{
 An \code{AnnotationHub} object restricted to the ten GENCODE release 50
-resources.
+resources, ordered from \code{AH122277} through \code{AH122286}.
 }
 \description{
 Discover GENCODE v50 resources
 }
-\examples{
-if (interactive()) {
-    hub <- AnnotationHub::AnnotationHub()
-    gencodeV50Resources(hub)
+\details{
+The release 50 resources are selected by their stable AnnotationHub
+identifiers rather than by mutable titles.
 }
+\examples{
+hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+gencodeV50Resources(hub)
 
 }

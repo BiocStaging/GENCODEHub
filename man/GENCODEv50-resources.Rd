@@ -2,6 +2,16 @@
 % Please edit documentation in R/GENCODEv50-resources.R
 \name{GENCODEv50-resources}
 \alias{GENCODEv50-resources}
+\alias{AH122277}
+\alias{AH122278}
+\alias{AH122279}
+\alias{AH122280}
+\alias{AH122281}
+\alias{AH122282}
+\alias{AH122283}
+\alias{AH122284}
+\alias{AH122285}
+\alias{AH122286}
 \title{GENCODE release 50 AnnotationHub resources}
 \value{
 The help topic documents a collection of \code{GRanges} and \code{TxDb}
@@ -13,38 +23,52 @@ human GRCh38.p14 reference chromosomes. The collection contains nine
 \code{GRanges} resources and one \code{TxDb} resource.
 }
 \details{
-The \code{annotation} resource contains every imported GTF row. The \code{gene},
-\code{transcript}, \code{exon}, \code{CDS}, \code{UTR}, \code{start_codon}, \code{stop_codon}, and
-\code{Selenocysteine} resources contain the corresponding original feature type.
+The \code{annotation} resource contains every imported GTF row. The
+\code{gene}, \code{transcript}, \code{exon}, \code{CDS}, \code{UTR},
+\code{start_codon}, \code{stop_codon}, and \code{Selenocysteine} resources
+contain the corresponding original feature type.
 The \code{TxDb} resource stores gene, transcript, exon, and coding-sequence
 relationships.
 
 The \code{GRanges} resources preserve versioned GENCODE identifiers and imported
 GTF attributes. Coordinates are one-based, closed intervals on GRCh38.p14.
 The \code{TxDb} is intended for structural queries and does not retain every GTF
-attribute.
+attribute. Sequence lengths are not present in the source GTF and are
+therefore \code{NA}. The \code{TxDb} records \code{chrM} as circular; the
+imported
+\code{GRanges} objects do not set circularity.
 }
+\section{AnnotationHub identifiers}{
+
+\code{annotation}: \code{AH122277}; \code{gene}: \code{AH122278};
+\code{transcript}: \code{AH122279}; \code{exon}: \code{AH122280};
+\code{CDS}: \code{AH122281}; \code{UTR}: \code{AH122282};
+\code{start_codon}: \code{AH122283}; \code{stop_codon}: \code{AH122284};
+\code{Selenocysteine}: \code{AH122285}; and \code{TxDb}: \code{AH122286}.
+}
+
 \section{Source}{
 
 GENCODE Human Release 50, Ensembl release 116:
 \url{https://www.gencodegenes.org/human/release_50.html}.
 
 The processed resources and checksums are deposited at
-\url{https://doi.org/10.5281/zenodo.21784647}.
+\doi{10.5281/zenodo.21784647}.
 }
 
 \section{Access}{
 
-Use \code{\link[=gencodeV50Resources]{gencodeV50Resources()}} to list the resources and \code{\link[=gencodeV50]{gencodeV50()}} to load
-one resource. AnnotationHub caches downloaded files for reuse.
+Use \code{\link[=gencodeV50Resources]{gencodeV50Resources()}} to list the
+resources and \code{\link[=gencodeV50]{gencodeV50()}} to load one resource.
+The standard AnnotationHub interface can also be used directly,
+for example \code{hub[["AH122278"]]} for genes. AnnotationHub caches downloaded
+files for reuse.
 }
 
 \examples{
-if (interactive()) {
-    hub <- AnnotationHub::AnnotationHub()
-    gencodeV50Resources(hub)
-    genes <- gencodeV50("gene", hub)
-    txdb <- gencodeV50("TxDb", hub)
-}
+hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+gencodeV50Resources(hub)
+selenocysteine <- hub[["AH122285"]]
+selenocysteine
 
 }

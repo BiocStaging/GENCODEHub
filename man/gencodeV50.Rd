@@ -8,11 +8,12 @@ gencodeV50(resource = "annotation", hub = AnnotationHub::AnnotationHub())
 }
 \arguments{
 \item{resource}{One resource name: \code{"annotation"}, \code{"gene"},
-\code{"transcript"}, \code{"exon"}, \code{"CDS"}, \code{"UTR"}, \code{"start_codon"},
+\code{"transcript"}, \code{"exon"}, \code{"CDS"}, \code{"UTR"},
+\code{"start_codon"},
 \code{"stop_codon"}, \code{"Selenocysteine"}, or \code{"TxDb"}.}
 
-\item{hub}{An \code{AnnotationHub} object. Supplying an existing hub object avoids
-opening more than one connection in a session.}
+\item{hub}{An \code{AnnotationHub} object. Supplying an existing hub object
+avoids opening more than one connection in a session.}
 }
 \value{
 A \code{GRanges} object for GTF annotation resources or a \code{TxDb} object
@@ -25,13 +26,14 @@ Retrieve a GENCODE v50 annotation resource
 Gene- or transcript-level transcription start sites can be derived from the
 applicable \code{GRanges} resource with
 \code{GenomicRanges::resize(x, width = 1L, fix = "start")}.
+
+Retrieval uses the stable AnnotationHub identifier recorded for the selected
+resource. AnnotationHub downloads the file only on first use and then reuses
+its local cache.
 }
 \examples{
-if (interactive()) {
-    hub <- AnnotationHub::AnnotationHub()
-    genes <- gencodeV50("gene", hub)
-    transcripts <- gencodeV50("transcript", hub)
-    txdb <- gencodeV50("TxDb", hub)
-}
+hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+selenocysteine <- gencodeV50("Selenocysteine", hub)
+selenocysteine
 
 }

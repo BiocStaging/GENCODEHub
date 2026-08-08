@@ -1,13 +1,9 @@
 Package: GENCODEHub
-Title: GENCODE Gene Annotation Resources Through AnnotationHub
+Title: GENCODE AnnotationHub
 Version: 0.99.0
-Authors@R: person(
-    given = "Paul",
-    family = "Ruiz Pinto",
-    role = c("aut", "cre"),
-    email = "ruizpint@qut.edu.au",
-    comment = c(ORCID = "0009-0007-6714-3566")
-  )
+Authors@R: person("Paul", "Ruiz Pinto", role = c("aut", "cre"),
+            email = "ruizpint@qut.edu.au",
+            comment = c(ORCID = "0009-0007-6714-3566"))
 Description: Provides access through AnnotationHub to genomic annotation
     resources derived from GENCODE releases. The release 50 collection
     represents every feature type in the human GRCh38.p14 GTF. Feature-specific
@@ -46,5 +42,5 @@ biocViews:
     SequenceAnnotation,
     TxDb
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0

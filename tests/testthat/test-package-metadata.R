@@ -10,27 +10,16 @@ test_that("AnnotationHub metadata describe all GENCODE v50 resources", {
         stringsAsFactors = FALSE,
         check.names = FALSE
     )
-    expected_titles <- c(
-        "GENCODE v50 annotation: all GTF features (GRCh38.p14)",
-        "GENCODE v50 annotation: gene (GRCh38.p14)",
-        "GENCODE v50 annotation: transcript (GRCh38.p14)",
-        "GENCODE v50 annotation: exon (GRCh38.p14)",
-        "GENCODE v50 annotation: CDS (GRCh38.p14)",
-        "GENCODE v50 annotation: UTR (GRCh38.p14)",
-        "GENCODE v50 annotation: start_codon (GRCh38.p14)",
-        "GENCODE v50 annotation: stop_codon (GRCh38.p14)",
-        "GENCODE v50 annotation: Selenocysteine (GRCh38.p14)",
-        "GENCODE v50 annotation: TxDb (GRCh38.p14)"
-    )
+    registry <- GENCODEHub:::.gencode_v50_registry
     expect_equal(nrow(metadata), 10L)
-    expect_identical(metadata$Title, expected_titles)
+    expect_identical(metadata$Title, registry$title)
     expect_true(all(metadata$Genome == "GRCh38"))
     expect_true(all(metadata$SourceType == "GTF"))
     expect_true(all(metadata$SourceVersion == "v50 (Ensembl 116)"))
     expect_true(all(metadata$Species == "Homo sapiens"))
     expect_true(all(metadata$TaxonomyId == 9606L))
     expect_true(all(metadata$Coordinate_1_based))
-    expect_identical(metadata$RDataClass, c(rep("GRanges", 9L), "TxDb"))
+    expect_identical(metadata$RDataClass, registry$expected_class)
     expect_identical(metadata$DispatchClass, c(rep("Rds", 9L), "SQLiteFile"))
     expect_true(all(grepl("release_50", metadata$SourceUrl, fixed = TRUE)))
     expect_true(all(grepl("GENCODEHub", metadata$Tags, fixed = TRUE)))

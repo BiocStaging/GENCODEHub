@@ -15,29 +15,39 @@
 #' The `GRanges` resources preserve versioned GENCODE identifiers and imported
 #' GTF attributes. Coordinates are one-based, closed intervals on GRCh38.p14.
 #' The `TxDb` is intended for structural queries and does not retain every GTF
-#' attribute.
+#' attribute. Sequence lengths are not present in the source GTF and are
+#' therefore `NA`. The `TxDb` records `chrM` as circular; the imported
+#' `GRanges` objects do not set circularity.
+#'
+#' @section AnnotationHub identifiers:
+#' `annotation`: `AH122277`; `gene`: `AH122278`; `transcript`: `AH122279`;
+#' `exon`: `AH122280`; `CDS`: `AH122281`; `UTR`: `AH122282`;
+#' `start_codon`: `AH122283`; `stop_codon`: `AH122284`;
+#' `Selenocysteine`: `AH122285`; and `TxDb`: `AH122286`.
 #'
 #' @section Source:
 #' GENCODE Human Release 50, Ensembl release 116:
 #' <https://www.gencodegenes.org/human/release_50.html>.
 #'
 #' The processed resources and checksums are deposited at
-#' <https://doi.org/10.5281/zenodo.21784647>.
+#' \doi{10.5281/zenodo.21784647}.
 #'
 #' @section Access:
 #' Use [gencodeV50Resources()] to list the resources and [gencodeV50()] to load
-#' one resource. AnnotationHub caches downloaded files for reuse.
+#' one resource. The standard AnnotationHub interface can also be used directly,
+#' for example `hub[["AH122278"]]` for genes. AnnotationHub caches downloaded
+#' files for reuse.
 #'
 #' @return The help topic documents a collection of `GRanges` and `TxDb`
 #'   resources accessed through AnnotationHub.
 #'
 #' @examples
-#' if (interactive()) {
-#'     hub <- AnnotationHub::AnnotationHub()
-#'     gencodeV50Resources(hub)
-#'     genes <- gencodeV50("gene", hub)
-#'     txdb <- gencodeV50("TxDb", hub)
-#' }
+#' hub <- AnnotationHub::AnnotationHub(ask = FALSE)
+#' gencodeV50Resources(hub)
+#' selenocysteine <- hub[["AH122285"]]
+#' selenocysteine
 #'
+#' @aliases AH122277 AH122278 AH122279 AH122280 AH122281
+#' @aliases AH122282 AH122283 AH122284 AH122285 AH122286
 #' @name GENCODEv50-resources
 NULL

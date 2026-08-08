@@ -6,15 +6,36 @@
 \alias{GENCODEHub-package}
 \title{GENCODE annotation resources through AnnotationHub}
 \description{
-\code{GENCODEHub} provides GENCODE annotation features as \code{GRanges} and \code{TxDb}
+\code{GENCODEHub} provides GENCODE annotation features as \code{GRanges} and
+\code{TxDb}
 resources. Data are stored outside the package and retrieved on demand
-through \code{\link[AnnotationHub:AnnotationHub-class]{AnnotationHub::AnnotationHub()}}. GENCODE identifiers and imported
+through
+\code{\link[AnnotationHub:AnnotationHub]{AnnotationHub::AnnotationHub()}}.
+GENCODE identifiers and imported
 attributes are retained as supplied in the source annotation. The resources
 are derived from GENCODE release 50 for the human GRCh38.p14 assembly and
-are hosted in the Zenodo record \url{https://doi.org/10.5281/zenodo.21784647}.
+are hosted in the Zenodo record \doi{10.5281/zenodo.21784647}.
+The ten release 50 records have stable AnnotationHub identifiers
+\code{AH122277} through \code{AH122286}.
+}
+\seealso{
+Useful links:
+\itemize{
+    \item \url{https://github.com/paulYRP/GENCODEHub}
+    \item Report bugs at
+    \url{https://github.com/paulYRP/GENCODEHub/issues}
+}
+
 }
 \author{
-\strong{Maintainer}: Paul Ruiz Pinto \email{ruizpint@qut.edu.au} (\href{https://orcid.org/0009-0007-6714-3566}{ORCID})
+\strong{Maintainer}: Paul Ruiz Pinto \email{ruizpint@qut.edu.au}
+(\href{https://orcid.org/0009-0007-6714-3566}{ORCID})
+
+Authors:
+\itemize{
+    \item Paul Ruiz Pinto \email{ruizpint@qut.edu.au}
+    (\href{https://orcid.org/0009-0007-6714-3566}{ORCID})
+}
 
 }
 \keyword{internal}
